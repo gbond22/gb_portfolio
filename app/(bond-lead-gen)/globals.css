@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/*
+  Bond Lead Gen — scoped theme (its own root-layout document, isolated from the
+  portfolio's forest/brass theme). Bold lead-gen aesthetic: near-black sections,
+  brand green #219C6F, Jost typography.
+*/
+@theme {
+  --color-brand: #219c6f;
+  --color-brand-dark: #126469;
+  --color-ink: #000303;
+  --color-cream: #f1f1e6;
+  --font-jost: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000303;
+  color: #ffffff;
+  font-family: var(--font-jost);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fade-up-on-scroll (reproduces the original's opacity:0 + translateY(50px)).
+   Only hides content when motion is allowed; reduced-motion users see it
+   immediately with no transform/fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .blg-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+    will-change: opacity, transform;
+  }
+  .blg-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

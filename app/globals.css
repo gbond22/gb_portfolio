@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  Design tokens live here (Tailwind v4 uses a CSS-first config via @theme).
+  Every value below becomes a Tailwind utility, e.g.:
+    --color-forest        -> bg-forest / text-forest / border-forest
+    --color-brass-600     -> text-brass-600
+    --font-serif          -> font-serif
+  Edit a value here and it propagates everywhere. No tailwind.config.js needed.
+*/
+@theme {
+  /* ---- Forest green (primary) ---- */
+  --color-forest: #1b3a2f;
+  --color-forest-600: #2d5a43;
+  --color-forest-700: #1f4536;
+  --color-forest-800: #12281f;
+
+  /* ---- Brass / gold (accent) ---- */
+  --color-brass: #c9a24b;      /* decorative use: borders, large headings, rules */
+  --color-brass-600: #a9852f;  /* text-safe on cream (AA for links/small text) */
+  --color-brass-300: #e0c988;
+
+  /* ---- Cream (background surfaces) ---- */
+  --color-cream: #f4f1e8;
+  --color-cream-100: #fbfaf4;  /* card / raised surface */
+  --color-cream-200: #ece7d7;  /* subtle borders on cream */
+
+  /* ---- Ink (body text) ---- */
+  --color-ink: #1f2421;
+  --color-ink-500: #4a544d;    /* muted / secondary text */
+
+  /* ---- Typography (wired to next/font in app/layout.tsx) ---- */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---- Base element styling ---- */
+html {
+  scroll-behavior: smooth;
+  /* offset anchor targets so the sticky nav doesn't cover section headings */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible, on-brand focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-brass-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- Vega charts: use the site's sans font everywhere ----
+   Vega renders SVG <text> with an inline font-family, so !important is needed
+   to override it. This unifies chart titles, axes, and legends with the rest
+   of the site (and the HTML dropdown control vega-embed injects). */
+.vega-embed text {
+  font-family: var(--font-sans) !important;
+}
+.vega-embed .vega-bindings,
+.vega-embed .vega-bindings * {
+  font-family: var(--font-sans) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
