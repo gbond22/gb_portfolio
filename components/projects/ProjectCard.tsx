@@ -24,6 +24,9 @@ export function ProjectCard({
   // Preview priority: custom element > thumbnail image > green default.
   const CustomPreview = projectPreview[project.id];
 
+  // Archived projects are shown but inert — a "Coming soon" exhibit-in-waiting.
+  const comingSoon = !!project.archived;
+
   // Small, on-theme badge distinguishing the two groups:
   // Personal = brass/gold, Class = forest green.
   const badge =
@@ -31,21 +34,42 @@ export function ProjectCard({
       ? { label: "Personal", className: "bg-brass text-forest-800" }
       : { label: "Class", className: "bg-forest text-cream" };
 
+  // Interactive props only when the project is live (not coming soon).
+  const interactive = comingSoon
+    ? {}
+    : {
+        role: "button",
+        tabIndex: 0,
+        "aria-haspopup": "dialog" as const,
+        "aria-label": `View details for ${project.title}`,
+        onClick: open,
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        },
+      };
+
   return (
     <article
-      role="button"
-      tabIndex={0}
-      aria-haspopup="dialog"
-      aria-label={`View details for ${project.title}`}
-      onClick={open}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      }}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-cream-200 bg-cream-100 text-left transition-all hover:-translate-y-1 hover:border-brass/60 hover:shadow-lg"
+      {...interactive}
+      aria-label={comingSoon ? `${project.title} — coming soon` : undefined}
+      className={`group relative flex flex-col overflow-hidden rounded-xl border border-cream-200 bg-cream-100 text-left transition-all ${
+        comingSoon
+          ? "cursor-default"
+          : "cursor-pointer hover:-translate-y-1 hover:border-brass/60 hover:shadow-lg"
+      }`}
     >
+      {/* "Coming soon" haze over the whole card for archived projects */}
+      {comingSoon && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/65 backdrop-blur-[1px]">
+          <span className="rounded-full bg-cream/80 px-4 py-1.5 font-serif text-lg font-semibold tracking-wide text-forest shadow-sm ring-1 ring-forest/15">
+            Coming soon
+          </span>
+        </div>
+      )}
+
       {/* Preview: custom element → thumbnail image → green default */}
       <div className="relative aspect-[16/10] overflow-hidden bg-forest-600">
         {/* Group badge (Personal = brass, Class = forest) */}
@@ -108,12 +132,14 @@ export function ProjectCard({
               </a>
             ))}
           </div>
-          <span
-            aria-hidden="true"
-            className="ml-auto shrink-0 text-sm font-semibold text-forest-600 transition-colors group-hover:text-brass-600"
-          >
-            View details →
-          </span>
+          {!comingSoon && (
+            <span
+              aria-hidden="true"
+              className="ml-auto shrink-0 text-sm font-semibold text-forest-600 transition-colors group-hover:text-brass-600"
+            >
+              View details →
+            </span>
+          )}
         </div>
       </div>
     </article>

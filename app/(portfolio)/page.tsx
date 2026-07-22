@@ -3,14 +3,12 @@ import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { projects } from "@/content/projects";
 
 export default function HomePage() {
-  // Filter out archived projects here (server-side) so unpublished work is
-  // never sent to the browser. Only published projects reach the client.
-  const publishedProjects = projects.filter((p) => !p.archived);
-
   return (
     <>
       <Hero />
-      <ProjectsSection projects={publishedProjects} />
+      {/* All projects are shown; `archived` ones render as inert "Coming soon"
+          cards (see ProjectCard). */}
+      <ProjectsSection projects={projects} />
 
       {/*
         ── FUTURE HOME SECTIONS ──────────────────────────────────────────

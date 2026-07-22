@@ -82,11 +82,11 @@ export const projects: Project[] = [
     id: "ml2-final",
     title: "Machine Learning 2: Final Project & Poster",
     description:
-      "TODO: A machine-learning capstone - model, evaluation, and findings.",
+      "A machine-learning capstone project - model, evaluation, and findings.",
     group: "class",
     tags: ["Machine Learning", "Python", "Modeling"],
     thumbnail: "/images/ml2-thumbnail.png",
-    archived: false,
+    archived: true,
     links: [
       // { label: "Repo", href: "#" },
       // { label: "Report", href: "#" },
@@ -96,11 +96,11 @@ export const projects: Project[] = [
     id: "uiux-designs",
     title: "UI / UX: Adobe Illustrator & Figma Designs",
     description:
-      "TODO: UI/UX explorations and component libraries built in Figma.",
+      "UI/UX explorations and marketing materials built in Figma.",
     group: "personal",
     tags: ["Figma", "UI/UX", "Design systems"],
     thumbnail: "/images/uiux-thumbnail.png",
-    archived: false, // ← unpublished for now; set false / remove to publish
+    archived: true, // ← unpublished for now; set false / remove to publish
     links: [
       // { label: "View in Figma", href: "#" },
     ],
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     id: "databases-project",
     title: "Databases Project",
     description:
-      "TODO: A relational schema, queries, and app layer built for a course database project.",
+      "A relational schema, queries, and app layer built for a course database project.",
     group: "class",
     tags: ["SQL", "Schema design", "Backend"],
     // thumbnail: "/images/databases.png",
@@ -119,26 +119,66 @@ export const projects: Project[] = [
       // { label: "Repo", href: "#" },
     ],
   },
+    {
+    id: "ecpw-mockups",
+    title: "Client Website: East Coast Pressure Wash",
+    description:
+      "Front-end & back-end UI/UX design and website build for business client",
+    group: "personal",
+    tags: ["UI / UX Design", "HTML/CSS", "Webflow"],
+    // thumbnail: "/images/ecpw-thumbnail.png",
+    archived: true,
+    links: [
+      // { label: "Live demo", href: "#" },
+    ],
+  },
   {
     id: "portfolio-management",
     title: "Portfolio Management Projects",
     description:
-      "TODO: Quantitative portfolio construction, optimization, and backtesting work.",
+      "Quantitative portfolio construction, optimization, and backtesting work.",
     group: "class",
     tags: ["Finance", "Optimization", "Python"],
     // thumbnail: "/images/portfolio-mgmt.png",
     archived: true, // ← unpublished for now; set false / remove to publish
     links: [],
   },
+    {
+    id: "is-mockups",
+    title: "Client Website: Inner SOULutions",
+    description:
+      "Front-end & back-end UI/UX design and website build for business client",
+    group: "personal",
+    tags: ["UI / UX Design", "HTML/CSS", "Webflow"],
+    // thumbnail: "/images/ecpw-thumbnail.png",
+    archived: true,
+    links: [
+      // { label: "Live demo", href: "#" },
+    ],
+  },
   {
     id: "personal-finance",
     title: "Personal Finance Projects",
     description:
-      "TODO: Tools and models for budgeting, forecasting, and financial planning.",
+      "Tools and models for budgeting, forecasting, and financial planning.",
     group: "class",
     tags: ["Finance", "Modeling", "Analysis"],
     // thumbnail: "/images/personal-finance.png",
     archived: true, // ← unpublished for now; set false / remove to publish
     links: [],
   },
+      {
+    id: "c13-mockups",
+    title: "Client Design: Colgate 13",
+    description:
+      "Front-end UI/UX design for business client",
+    group: "personal",
+    tags: ["UI / UX Design", "HTML/CSS", "Webflow"],
+    // thumbnail: "/images/ecpw-thumbnail.png",
+    archived: true,
+    links: [
+      // { label: "Live demo", href: "#" },
+    ],
+  },
 ];
+

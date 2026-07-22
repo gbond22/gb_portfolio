@@ -39,9 +39,12 @@ const FILTERS: { key: Filter; label: string }[] = [
  * Projects section with filter tabs (All · Personal · Class).
  * Data-driven: renders whatever is in content/projects.ts.
  */
+const DEFAULT_VISIBLE = 6;
+
 export function ProjectsSection({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const visible = useMemo(
     () =>
@@ -50,6 +53,15 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
         : projects.filter((p) => p.group === filter),
     [filter, projects],
   );
+
+  // Collapse back to the default count whenever the filter changes.
+  const selectFilter = (key: Filter) => {
+    setFilter(key);
+    setExpanded(false);
+  };
+
+  const shown = expanded ? visible : visible.slice(0, DEFAULT_VISIBLE);
+  const hiddenCount = visible.length - shown.length;
 
   return (
     <Section
@@ -71,7 +83,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
               key={f.key}
               role="tab"
               aria-selected={active}
-              onClick={() => setFilter(f.key)}
+              onClick={() => selectFilter(f.key)}
               className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 active
                   ? "border-forest bg-forest text-cream"
@@ -86,13 +98,27 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
 
       {/* Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => (
+        {shown.map((project) => (
           <ProjectCard key={project.id} project={project} onOpen={setActive} />
         ))}
       </div>
 
       {visible.length === 0 && (
         <p className="text-ink-500">No projects in this category yet.</p>
+      )}
+
+      {/* View more / show less */}
+      {visible.length > DEFAULT_VISIBLE && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="rounded-full border border-forest bg-forest px-6 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-forest-600"
+          >
+            {expanded ? "Show less" : `View more (${hiddenCount})`}
+          </button>
+        </div>
       )}
 
       {/* Generic modal, driven by the selected project. Content is resolved
